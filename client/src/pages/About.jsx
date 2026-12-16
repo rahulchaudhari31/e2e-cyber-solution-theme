@@ -15,25 +15,38 @@ export default function About() {
     <>
       <section className="page-hero">
         <div className="container">
-          <Reveal><p className="section-label">{copy.hero.label}</p></Reveal>
+          <Reveal>
+            <p className="section-label">{copy.hero.label}</p>
+          </Reveal>
           <Reveal delay={0.05}>
-            <h1 className="page-title">{copy.hero.title} <span className="serif-accent text-gradient">{copy.hero.accent}</span></h1>
+            <h1 className="page-title">
+              {copy.hero.title}{" "}
+              <span className="serif-accent text-gradient">{copy.hero.accent}</span>
+            </h1>
           </Reveal>
         </div>
       </section>
 
       <section className="section about-story">
         <div className="container split">
-          <Reveal><h2>{about.heading}</h2></Reveal>
+          <Reveal>
+            <h2>{about.heading}</h2>
+          </Reveal>
           <Reveal delay={0.08}>
-            <div className="prose"><p>{about.body}</p></div>
+            <div className="prose">
+              <p>{about.body}</p>
+            </div>
           </Reveal>
         </div>
       </section>
 
       <section className="section band-section">
         <div className="container">
-          <SectionHeading label={about.band.label} title={about.band.title} accent={about.band.accent} />
+          <SectionHeading
+            label={about.band.label}
+            title={about.band.title}
+            accent={about.band.accent}
+          />
           <div className="stats-grid">
             {about.band.stats.map((stat, index) => (
               <Reveal key={stat.label} delay={index * 0.06} className="stat-card">

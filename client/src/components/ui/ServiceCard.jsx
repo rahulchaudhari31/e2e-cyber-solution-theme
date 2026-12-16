@@ -1,3 +1,4 @@
+﻿import { ArrowUpRight } from "lucide-react";
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 
@@ -22,13 +23,22 @@ export default function ServiceCard({ title, description, href, index = 0, id })
   }
 
   return (
-    <Link ref={ref} id={id} to={href} className="service-card-tilt" onMouseMove={onMove} onMouseLeave={onLeave}>
+    <Link
+      ref={ref}
+      id={id}
+      to={href}
+      className="service-card-tilt"
+      onMouseMove={onMove}
+      onMouseLeave={onLeave}
+    >
       <span className="tilt-layer tilt-index">{String(index + 1).padStart(2, "0")}</span>
       <span className="tilt-layer tilt-body">
         <h3>{title}</h3>
         <p>{description}</p>
       </span>
-      <span className="tilt-layer tilt-arrow" aria-hidden="true">↗</span>
+      <span className="tilt-layer tilt-arrow" aria-hidden="true">
+        <ArrowUpRight size={22} />
+      </span>
     </Link>
   );
 }

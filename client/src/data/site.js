@@ -1,4 +1,4 @@
-export const brand = "e2e Cyber Solutions";
+﻿export const brand = "e2e Cyber Solutions";
 export const logo = "e2e Cyber";
 export const phone = "0121 271 0369";
 export const email = "info@e2ecybersolutions.com";
@@ -15,7 +15,8 @@ export const hero = {
 };
 
 export const about = {
-  heading: "e2e Cyber Solutions is an integrated web development, marketing and creative agency with digital at its core.",
+  heading:
+    "e2e Cyber Solutions is an integrated web development, marketing and creative agency with digital at its core.",
   body: "e2e Cyber Solutions is the missing link between your businesses and your audience or consumers. We aim to bridge this gap by creating new digital avenues, creative strategies and marketing solutions for your business. We build and deliver experiential digital products, conversion-based designs coupled with engaging content solutions.",
   band: {
     label: "Why e2e",
@@ -30,21 +31,25 @@ export const about = {
     values: [
       {
         title: "Clarity over noise",
-        description: "We translate complex digital decisions into plain English and clear next steps.",
+        description:
+          "We translate complex digital decisions into plain English and clear next steps.",
       },
       {
         title: "Craft in every detail",
-        description: "From the first wireframe to the final line of code, the small things get proper attention.",
+        description:
+          "From the first wireframe to the final line of code, the small things get proper attention.",
       },
       {
         title: "Progress you can see",
-        description: "Short cycles, shared previews and honest reporting keep everyone moving in the same direction.",
+        description:
+          "Short cycles, shared previews and honest reporting keep everyone moving in the same direction.",
       },
     ],
   },
 };
 
-export const cta = "Let's get you started: We at e2e Cyber Solutions are here to assist you build a strong digital presence for your brand. Our team of experts is here to help you navigate the digital alleys of marketing and content, depending on your business model. We are a fully functional digital marketing agency that provides integrated digital marketing, software, strategy and content solutions across platforms and formats.";
+export const cta =
+  "Let's get you started: We at e2e Cyber Solutions are here to assist you build a strong digital presence for your brand. Our team of experts is here to help you navigate the digital alleys of marketing and content, depending on your business model. We are a fully functional digital marketing agency that provides integrated digital marketing, software, strategy and content solutions across platforms and formats.";
 
 export const nav = {
   home: "Home",
@@ -58,20 +63,21 @@ export const nav = {
 };
 
 export const footer = {
-  tagline: "Disruptive ideas, strategic execution and digital experiences that move brands forward.",
+  tagline:
+    "Disruptive ideas, strategic execution and digital experiences that move brands forward.",
   quickLinksTitle: "Quick Links",
   servicesTitle: "Services",
   contactTitle: "Contact",
   followTitle: "Follow Us",
-  copyright: "© 2023 All Rights Reserved",
+  copyright: "(c) 2026 e2e Cyber Solutions. All Rights Reserved",
   backToTop: "Back to top",
 };
 
 export const socials = [
-  { label: "Facebook", href: "#" },
-  { label: "Twitter", href: "#" },
-  { label: "YouTube", href: "#" },
-  { label: "LinkedIn", href: "#" },
+  { label: "Facebook", href: "https://www.facebook.com/" },
+  { label: "Twitter", href: "https://x.com/" },
+  { label: "YouTube", href: "https://www.youtube.com/" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/" },
 ];
 
 export const pages = {
@@ -86,14 +92,16 @@ export const pages = {
       label: "What we do",
       title: "Ideas with impact,",
       accent: "built with intent.",
-      intro: "Strategy, design, development and content working together to move your brand forward.",
+      intro:
+        "Strategy, design, development and content working together to move your brand forward.",
       all: "View all services",
     },
     expertise: {
       label: "Our expertise",
       title: "One team,",
       accent: "every discipline.",
-      intro: "From the first sketch to the final campaign, we bring every part of your digital presence under one roof.",
+      intro:
+        "From the first sketch to the final campaign, we bring every part of your digital presence under one roof.",
       explore: "See the services",
     },
     process: {
@@ -116,7 +124,8 @@ export const pages = {
       label: "Capabilities",
       title: "Everything your brand needs",
       accent: "to grow online.",
-      intro: "Three connected disciplines, one integrated team. Choose what you need today and add the rest as you grow.",
+      intro:
+        "Three connected disciplines, one integrated team. Choose what you need today and add the rest as you grow.",
     },
     list: {
       includes: "What we deliver",
@@ -164,7 +173,8 @@ export const pages = {
       label: "Contact",
       title: "Let's start a",
       accent: "conversation.",
-      intro: "Tell us what you are building and where you want to take it. We will get back to you within one business day.",
+      intro:
+        "Tell us what you are building and where you want to take it. We will get back to you within one business day.",
     },
     aside: {
       title: "Get in touch",
@@ -205,7 +215,7 @@ export const pages = {
     },
   },
   notFound: {
-    label: "404 · Lost in the digital alleys",
+    label: "404 - Lost in the digital alleys",
     title: "Page not",
     accent: "found.",
     intro: "That route does not exist. Let's get you back to something worth exploring.",

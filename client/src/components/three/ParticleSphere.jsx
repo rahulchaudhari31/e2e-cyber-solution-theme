@@ -1,4 +1,4 @@
-import { Component, useEffect, useMemo, useRef, useState } from "react";
+﻿import { Component, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { morphFromProgress, useScrollProgress } from "../../hooks/useScrollProgress.js";
@@ -12,15 +12,20 @@ const GREEN = new THREE.Color("#2ee58a");
 function supportsWebGL() {
   try {
     const canvas = document.createElement("canvas");
-    return Boolean(window.WebGLRenderingContext && (canvas.getContext("webgl2") || canvas.getContext("webgl")));
+    return Boolean(
+      window.WebGLRenderingContext && (canvas.getContext("webgl2") || canvas.getContext("webgl"))
+    );
   } catch {
     return false;
   }
 }
 
 function useReducedMotionPreference() {
-  const [reduced, setReduced] = useState(false);
-
+  const [reduced, setReduced] = useState(() =>
+    typeof window !== "undefined"
+      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      : false
+  );
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => setReduced(query.matches);
@@ -28,8 +33,30 @@ function useReducedMotionPreference() {
     query.addEventListener("change", update);
     return () => query.removeEventListener("change", update);
   }, []);
-
   return reduced;
+}
+
+function usePageVisible() {
+  const [visible, setVisible] = useState(() =>
+    typeof document !== "undefined" ? !document.hidden : true
+  );
+  useEffect(() => {
+    const onChange = () => setVisible(!document.hidden);
+    document.addEventListener("visibilitychange", onChange);
+    return () => document.removeEventListener("visibilitychange", onChange);
+  }, []);
+  return visible;
+}
+
+function resolvePointCount() {
+  const mobile = window.matchMedia("(max-width: 768px)").matches;
+  const coarse = window.matchMedia("(pointer: coarse)").matches;
+  const cores = navigator.hardwareConcurrency || 4;
+  const memory = navigator.deviceMemory || 4;
+  const lowPower = cores <= 4 || memory <= 4 || coarse;
+  if (mobile || lowPower) return 3500;
+  if (cores <= 8) return 7000;
+  return 10000;
 }
 
 function buildPointData(count) {
@@ -70,17 +97,15 @@ class WebGLBoundary extends Component {
     super(props);
     this.state = { failed: false };
   }
-
   static getDerivedStateFromError() {
     return { failed: true };
   }
-
   render() {
     return this.state.failed ? null : this.props.children;
   }
 }
 
-function Points({ count, scroll, reduced, mobile }) {
+function Points({ count, scroll, reduced, mobile, visible }) {
   const group = useRef();
   const geometry = useRef();
   const pointer = useRef({ x: 0, y: 0 });
@@ -95,12 +120,13 @@ function Points({ count, scroll, reduced, mobile }) {
       pointer.current.x = (event.clientX / window.innerWidth) * 2 - 1;
       pointer.current.y = (event.clientY / window.innerHeight) * 2 - 1;
     }
-    if (reduced) return;
+    if (reduced) return undefined;
     window.addEventListener("pointermove", onMove, { passive: true });
     return () => window.removeEventListener("pointermove", onMove);
   }, [reduced]);
 
   useFrame((state, delta) => {
+    if (!visible) return;
     const targetMorph = reduced ? 0 : morphFromProgress(scroll.current);
     morph.current += (targetMorph - morph.current) * (reduced ? 1 : Math.min(1, delta * 4));
     const amount = morph.current;
@@ -121,7 +147,6 @@ function Points({ count, scroll, reduced, mobile }) {
     }
 
     if (geometry.current) geometry.current.attributes.position.needsUpdate = true;
-
     if (!group.current) return;
     if (!reduced) spin.current += delta * 0.05;
     const damping = Math.min(1, delta * 3);
@@ -135,7 +160,11 @@ function Points({ count, scroll, reduced, mobile }) {
     <group ref={group} position={[mobile ? 0 : 1.8, 0, 0]} scale={mobile ? 0.72 : 1}>
       <points>
         <bufferGeometry ref={geometry}>
-          <bufferAttribute attach="attributes-position" args={[positions, 3]} usage={THREE.DynamicDrawUsage} />
+          <bufferAttribute
+            attach="attributes-position"
+            args={[positions, 3]}
+            usage={THREE.DynamicDrawUsage}
+          />
           <bufferAttribute attach="attributes-color" args={[colors, 3]} />
         </bufferGeometry>
         <pointsMaterial
@@ -155,22 +184,33 @@ function Points({ count, scroll, reduced, mobile }) {
 export default function ParticleSphere() {
   const scroll = useScrollProgress();
   const reduced = useReducedMotionPreference();
-  const [available] = useState(supportsWebGL);
-  const mobile = useMemo(() => window.matchMedia("(max-width: 768px)").matches, []);
-  const count = mobile ? 5000 : 12000;
+  const visible = usePageVisible();
+  const [available] = useState(() => (typeof window !== "undefined" ? supportsWebGL() : false));
+  const mobile = useMemo(
+    () => (typeof window !== "undefined" ? window.matchMedia("(max-width: 768px)").matches : false),
+    []
+  );
+  const count = useMemo(() => (typeof window !== "undefined" ? resolvePointCount() : 0), []);
 
-  if (!available) return null;
+  if (!available || reduced) return null;
 
   return (
     <div className="particle-canvas" aria-hidden="true">
       <WebGLBoundary>
         <Canvas
           camera={{ position: [0, 0, 6], fov: 55 }}
-          dpr={[1, mobile ? 1.25 : 1.75]}
+          dpr={[1, mobile ? 1.25 : 1.5]}
+          frameloop={visible ? "always" : "never"}
           gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
           onCreated={({ gl }) => gl.setClearColor(0x000000, 0)}
         >
-          <Points count={count} scroll={scroll} reduced={reduced} mobile={mobile} />
+          <Points
+            count={count}
+            scroll={scroll}
+            reduced={reduced}
+            mobile={mobile}
+            visible={visible}
+          />
         </Canvas>
       </WebGLBoundary>
     </div>

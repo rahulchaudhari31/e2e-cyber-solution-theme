@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from "react";
+﻿import { createContext, useContext, useEffect, useState } from "react";
 import Lenis from "lenis";
 
 const LenisContext = createContext(null);
@@ -7,7 +7,8 @@ export function LenisProvider({ children }) {
   const [lenis, setLenis] = useState(null);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    if (window.matchMedia("(pointer: coarse)").matches) return undefined;
 
     const instance = new Lenis({ duration: 1.1, smoothWheel: true, wheelMultiplier: 0.9 });
     let frame;

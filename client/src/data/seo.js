@@ -29,7 +29,10 @@ export const seo = {
   group(slug) {
     const group = findGroup(slug);
     if (!group) return seo.notFound;
-    return page(group.title, `${group.description} Discover the services included in this discipline and how our team delivers them.`);
+    return page(
+      group.title,
+      `${group.description} Discover the services included in this discipline and how our team delivers them.`
+    );
   },
   detail(slug) {
     const service = findService(slug);

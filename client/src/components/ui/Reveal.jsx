@@ -13,7 +13,11 @@ export default function Reveal({ children, delay = 0, y = 28, className = "", as
       className={className}
       initial={reduce ? false : { opacity: 0, y }}
       animate={inView ? { opacity: 1, y: 0 } : undefined}
-      transition={{ duration: reduce ? 0 : 0.7, delay: reduce ? 0 : delay, ease: [0.2, 0.8, 0.2, 1] }}
+      transition={{
+        duration: reduce ? 0 : 0.7,
+        delay: reduce ? 0 : delay,
+        ease: [0.2, 0.8, 0.2, 1],
+      }}
     >
       {children}
     </MotionTag>

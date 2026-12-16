@@ -19,7 +19,11 @@
   /* Gradients */
   --grad-accent: linear-gradient(120deg, var(--orange) 0%, var(--orange2) 45%, var(--green2) 100%);
   --grad-accent-2: linear-gradient(120deg, var(--orange) 0%, var(--green) 100%);
-  --grad-surface: linear-gradient(180deg, rgba(46, 229, 138, 0.06) 0%, rgba(255, 106, 26, 0.03) 100%);
+  --grad-surface: linear-gradient(
+    180deg,
+    rgba(46, 229, 138, 0.06) 0%,
+    rgba(255, 106, 26, 0.03) 100%
+  );
   --grad-glow: radial-gradient(ellipse at 50% 0%, rgba(46, 229, 138, 0.18), transparent 60%);
 
   /* Typography */

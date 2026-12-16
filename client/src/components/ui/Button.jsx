@@ -1,7 +1,18 @@
+﻿import { ArrowUpRight } from "lucide-react";
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 
-export default function Button({ children, variant = "primary", to, href, className = "", arrow = true, onClick, type = "button", ...rest }) {
+export default function Button({
+  children,
+  variant = "primary",
+  to,
+  href,
+  className = "",
+  arrow = true,
+  onClick,
+  type = "button",
+  ...rest
+}) {
   const ref = useRef(null);
   const classes = `ui-btn ui-btn-${variant} ${className}`.trim();
 
@@ -21,9 +32,28 @@ export default function Button({ children, variant = "primary", to, href, classN
   }
 
   const props = { ref, className: classes, onMouseMove: onMove, onMouseLeave: onLeave, ...rest };
-  const content = <>{children}{arrow && <span className="btn-arrow" aria-hidden="true">↗</span>}</>;
+  const content = (
+    <>
+      {children}
+      {arrow && <ArrowUpRight className="btn-arrow" size={16} aria-hidden="true" />}
+    </>
+  );
 
-  if (to) return <Link to={to} {...props}>{content}</Link>;
-  if (href) return <a href={href} {...props}>{content}</a>;
-  return <button type={type} onClick={onClick} {...props}>{content}</button>;
+  if (to)
+    return (
+      <Link to={to} {...props}>
+        {content}
+      </Link>
+    );
+  if (href)
+    return (
+      <a href={href} {...props}>
+        {content}
+      </a>
+    );
+  return (
+    <button type={type} onClick={onClick} {...props}>
+      {content}
+    </button>
+  );
 }

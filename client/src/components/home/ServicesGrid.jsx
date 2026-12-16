@@ -10,14 +10,21 @@ export default function ServicesGrid() {
   return (
     <section className="section home-services" id="highlights">
       <div className="container">
-        <SectionHeading label={copy.label} title={copy.title} accent={copy.accent} intro={copy.intro} />
+        <SectionHeading
+          label={copy.label}
+          title={copy.title}
+          accent={copy.accent}
+          intro={copy.intro}
+        />
         <div className="home-services-grid">
           {highlights.map((item, index) => (
             <ServiceCard key={item.title} {...item} index={index} />
           ))}
         </div>
         <div className="section-cta-row">
-          <Button to="/services" variant="ghost">{copy.all}</Button>
+          <Button to="/services" variant="ghost">
+            {copy.all}
+          </Button>
         </div>
       </div>
     </section>

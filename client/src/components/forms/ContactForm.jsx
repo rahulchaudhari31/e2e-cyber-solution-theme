@@ -1,7 +1,8 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import Button from "../ui/Button.jsx";
-import { pages } from "../../data/site.js";
+import { email, pages } from "../../data/site.js";
+import { apiUrl, hasApi } from "../../data/api.js";
 import { findService, serviceGroups } from "../../data/services.js";
 
 const copy = pages.contact.form;
@@ -29,6 +30,7 @@ export default function ContactForm({ className = "" }) {
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
   const [feedback, setFeedback] = useState("");
+  const [mailLink, setMailLink] = useState("");
   const loading = status === "loading";
 
   function change(event) {
@@ -43,6 +45,7 @@ export default function ContactForm({ className = "" }) {
     if (status !== "idle") {
       setStatus("idle");
       setFeedback("");
+      setMailLink("");
     }
   }
 
@@ -53,11 +56,34 @@ export default function ContactForm({ className = "" }) {
     if (Object.keys(nextErrors).length) return;
 
     const selected = findService(values.service);
+
+    if (!hasApi) {
+      const subject = encodeURIComponent(`Website inquiry: ${selected?.title || "General inquiry"}`);
+      const body = encodeURIComponent(
+        [
+          `Name: ${values.name.trim()}`,
+          `Email: ${values.email.trim()}`,
+          `Phone: ${values.phone.trim() || "Not provided"}`,
+          `Service: ${selected?.title || "Not specified"}`,
+          "",
+          values.message.trim(),
+        ].join("\n")
+      );
+      const href = `mailto:${email}?subject=${subject}&body=${body}`;
+      setMailLink(href);
+      setFeedback("Your email app should open now. If it does not, use the link below.");
+      setStatus("success");
+      setValues(emptyValues);
+      window.location.href = href;
+      return;
+    }
+
     setStatus("loading");
     setFeedback("");
+    setMailLink("");
 
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch(apiUrl("/api/contact"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -96,7 +122,13 @@ export default function ContactForm({ className = "" }) {
 
       <div
         aria-hidden="true"
-        style={{ position: "absolute", left: "-10000px", width: "1px", height: "1px", overflow: "hidden" }}
+        style={{
+          position: "absolute",
+          left: "-10000px",
+          width: "1px",
+          height: "1px",
+          overflow: "hidden",
+        }}
       >
         <label htmlFor="website">Leave this field empty</label>
         <input
@@ -125,7 +157,11 @@ export default function ContactForm({ className = "" }) {
               aria-invalid={Boolean(errors.name)}
               aria-describedby={errors.name ? "name-error" : undefined}
             />
-            {errors.name && <span className="field-error" id="name-error">{errors.name}</span>}
+            {errors.name && (
+              <span className="field-error" id="name-error">
+                {errors.name}
+              </span>
+            )}
           </div>
           <div className="field">
             <label htmlFor="email">{copy.email}</label>
@@ -140,7 +176,11 @@ export default function ContactForm({ className = "" }) {
               aria-invalid={Boolean(errors.email)}
               aria-describedby={errors.email ? "email-error" : undefined}
             />
-            {errors.email && <span className="field-error" id="email-error">{errors.email}</span>}
+            {errors.email && (
+              <span className="field-error" id="email-error">
+                {errors.email}
+              </span>
+            )}
           </div>
         </div>
 
@@ -158,7 +198,11 @@ export default function ContactForm({ className = "" }) {
               aria-invalid={Boolean(errors.phone)}
               aria-describedby={errors.phone ? "phone-error" : undefined}
             />
-            {errors.phone && <span className="field-error" id="phone-error">{errors.phone}</span>}
+            {errors.phone && (
+              <span className="field-error" id="phone-error">
+                {errors.phone}
+              </span>
+            )}
           </div>
           <div className="field">
             <label htmlFor="service">{copy.service}</label>
@@ -174,12 +218,18 @@ export default function ContactForm({ className = "" }) {
               {serviceGroups.map((group) => (
                 <optgroup key={group.slug} label={group.title}>
                   {group.services.map((service) => (
-                    <option key={service.slug} value={service.slug}>{service.title}</option>
+                    <option key={service.slug} value={service.slug}>
+                      {service.title}
+                    </option>
                   ))}
                 </optgroup>
               ))}
             </select>
-            {errors.service && <span className="field-error" id="service-error">{errors.service}</span>}
+            {errors.service && (
+              <span className="field-error" id="service-error">
+                {errors.service}
+              </span>
+            )}
           </div>
         </div>
 
@@ -196,7 +246,11 @@ export default function ContactForm({ className = "" }) {
             aria-invalid={Boolean(errors.message)}
             aria-describedby={errors.message ? "message-error" : undefined}
           />
-          {errors.message && <span className="field-error" id="message-error">{errors.message}</span>}
+          {errors.message && (
+            <span className="field-error" id="message-error">
+              {errors.message}
+            </span>
+          )}
         </div>
       </fieldset>
 
@@ -204,9 +258,18 @@ export default function ContactForm({ className = "" }) {
         <div className="form-feedback success" role="status">
           <strong>{copy.successTitle}</strong>
           <span>{feedback}</span>
+          {mailLink && (
+            <a href={mailLink} className="form-feedback-link">
+              Open email again
+            </a>
+          )}
         </div>
       )}
-      {status === "error" && <div className="form-feedback error" role="alert">{feedback}</div>}
+      {status === "error" && (
+        <div className="form-feedback error" role="alert">
+          {feedback}
+        </div>
+      )}
 
       <Button type="submit" className="form-submit" disabled={loading}>
         {loading ? copy.sending : copy.submit}

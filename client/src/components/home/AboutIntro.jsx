@@ -8,7 +8,11 @@ export default function AboutIntro() {
     <section className="section about-intro" id="about">
       <div className="container split">
         <Reveal>
-          <SectionHeading label={pages.home.about.label} title={about.heading} headingClassName="section-heading-md" />
+          <SectionHeading
+            label={pages.home.about.label}
+            title={about.heading}
+            headingClassName="section-heading-md"
+          />
         </Reveal>
         <Reveal delay={0.08} className="about-intro-body">
           <p className="lead">{about.body}</p>

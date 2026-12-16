@@ -17,23 +17,36 @@ export default function Services() {
     <>
       <section className="page-hero">
         <div className="container">
-          <Reveal><p className="section-label">{copy.hero.label}</p></Reveal>
-          <Reveal delay={0.05}>
-            <h1 className="page-title">{copy.hero.title} <span className="serif-accent text-gradient">{copy.hero.accent}</span></h1>
+          <Reveal>
+            <p className="section-label">{copy.hero.label}</p>
           </Reveal>
-          <Reveal delay={0.1}><p className="lead">{copy.hero.intro}</p></Reveal>
+          <Reveal delay={0.05}>
+            <h1 className="page-title">
+              {copy.hero.title}{" "}
+              <span className="serif-accent text-gradient">{copy.hero.accent}</span>
+            </h1>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <p className="lead">{copy.hero.intro}</p>
+          </Reveal>
         </div>
       </section>
 
       <section className="section services-overview">
         <div className="container">
           {serviceGroups.map((group, index) => (
-            <article id={group.slug} key={group.slug} className={`service-group-block ${index % 2 ? "reverse" : ""}`}>
+            <article
+              id={group.slug}
+              key={group.slug}
+              className={`service-group-block ${index % 2 ? "reverse" : ""}`}
+            >
               <Reveal className="service-group-intro">
                 <span className="service-id">{String(index + 1).padStart(2, "0")}</span>
                 <h2>{group.title}</h2>
                 <p>{group.description}</p>
-                <Button to={`/services/${group.slug}`} variant="ghost">{copy.group.explore}</Button>
+                <Button to={`/services/${group.slug}`} variant="ghost">
+                  {copy.group.explore}
+                </Button>
               </Reveal>
               <div className="service-card-grid">
                 {group.services.map((service, serviceIndex) => (
