@@ -7,7 +7,7 @@ const TAU = Math.PI * 2;
 const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
 const RADIUS = 2;
 const ORANGE = new THREE.Color("#ff6a1a");
-const GREEN = new THREE.Color("#2ee58a");
+const GREEN = new THREE.Color("#0e8f4a");
 
 function supportsWebGL() {
   try {
@@ -169,12 +169,12 @@ function Points({ count, scroll, reduced, mobile, visible }) {
         </bufferGeometry>
         <pointsMaterial
           vertexColors
-          size={0.028}
+          size={0.024}
           sizeAttenuation
           transparent
-          opacity={0.9}
+          opacity={0.76}
           depthWrite={false}
-          blending={THREE.AdditiveBlending}
+          blending={THREE.NormalBlending}
         />
       </points>
     </group>
